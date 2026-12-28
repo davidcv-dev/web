@@ -71,7 +71,7 @@
           doc.setFont('helvetica', 'bold');
           doc.setFontSize(46);
           doc.setTextColor(primaryRgb[0], primaryRgb[1], primaryRgb[2]);
-          doc.text(wmText, pageW / 2, pageH / 2 + 10, { align: 'center', angle: 32 });
+          doc.text(wmText, pageW / 2, pageH / 2, { align: 'center', baseline: 'middle' });
         }
         doc.restoreGraphicsState();
       };

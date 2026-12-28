@@ -168,7 +168,7 @@
                     <label>Tipo de marca de agua</label>
                     <select class="select" id="sw-type">
                       <option value="logo" ${wm.type === 'logo' ? 'selected' : ''}>Usar logotipo</option>
-                      <option value="text" ${wm.type === 'text' ? 'selected' : ''}>Texto diagonal</option>
+                      <option value="text" ${wm.type === 'text' ? 'selected' : ''}>Texto centrado</option>
                     </select>
                   </div>
                   <div class="field">

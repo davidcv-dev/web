@@ -55,16 +55,14 @@
   max-width: 56%;
   max-height: 46%;
   object-fit: contain;
-  transform: rotate(-22deg);
 }
 
 .pdf-watermark-text {
-  font-size: 72px;
+  font-size: 68px;
   font-weight: 900;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--pdf-primary);
-  transform: rotate(-30deg);
   white-space: nowrap;
   user-select: none;
 }
