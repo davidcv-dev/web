@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cotizador Comercial</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/preview.css" />
+</head>
+<body>
+  <!-- Mandatory Authentication Gate (blocks entire app until signed in) -->
+  <div id="auth-gate" class="auth-gate">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="auth-logo" id="auth-gate-logo"></div>
+        <h1 class="auth-title">Cotizador Comercial</h1>
+        <p class="auth-subtitle">Sistema de Cotizaciones Comerciales — Acceso Privado</p>
+      </div>
+
+      <!-- Loading state while checking existing session -->
+      <div id="auth-gate-loading" class="auth-loading">
+        <div class="auth-spinner"></div>
+        <span>Verificando sesión segura...</span>
+      </div>
+
+      <!-- Login / First-time Register Form -->
+      <form id="auth-gate-form" class="auth-form" style="display:none" novalidate>
+        <div class="auth-mode-header">
+          <h2 id="auth-form-heading">Iniciar sesión</h2>
+          <p id="auth-form-desc">Ingresa tu usuario y contraseña para acceder al sistema.</p>
+        </div>
+
+        <div class="field">
+          <label for="gate-email">Correo electrónico</label>
+          <input type="email" id="gate-email" class="input" placeholder="usuario@dominio.com" autocomplete="email" required />
+        </div>
+
+        <div class="field">
+          <label for="gate-password">Contraseña</label>
+          <input type="password" id="gate-password" class="input" placeholder="••••••••" autocomplete="current-password" required />
+        </div>
+
+        <div id="gate-feedback" class="auth-feedback"></div>
+
+        <button type="submit" id="gate-submit-btn" class="btn btn-primary btn-block" style="padding:10px 16px;font-size:14px">
+          Iniciar sesión
+        </button>
+
+        <div class="auth-switch-row">
+          <span id="gate-switch-hint">¿Primera vez configurando tu cuenta?</span>
+          <button type="button" id="gate-switch-mode" class="auth-link-btn">Crear cuenta</button>
+        </div>
+      </form>
+
+      <div class="auth-footer-note">
+        Protegido con Supabase Auth y Row Level Security (RLS)
+      </div>
+    </div>
+  </div>
+
+  <div id="app" class="app-shell app-locked">
+    <!-- Mobile backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Collapsible Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Navegación principal">
+      <div class="sidebar-header">
+        <div class="brand-lockup" id="sidebar-brand">
+          <div class="brand-mark" id="sidebar-brand-mark"></div>
+          <div class="brand-text">
+            <span class="brand-name" id="sidebar-brand-name">Mi Empresa</span>
+            <span class="brand-sub" id="sidebar-brand-sub">Cotizador Comercial</span>
+          </div>
+        </div>
+        <button id="btn-collapse-sidebar" class="icon-btn sidebar-toggle" title="Colapsar barra lateral" aria-label="Colapsar barra lateral"></button>
+      </div>
+
+      <div class="sidebar-cta-wrap">
+        <button id="btn-new-quote-sidebar" class="btn btn-primary btn-block sidebar-new-btn">
+          <span class="btn-icon" data-icon="plus"></span>
+          <span class="sidebar-label">Nueva cotización</span>
+        </button>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <button id="btn-cloud-account" class="nav-item nav-utility" title="Cuenta y sincronización Supabase">
+          <span class="nav-icon" data-icon="cloud"></span>
+          <span class="sidebar-label" id="cloud-btn-label" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Cuenta</span>
+        </button>
+        <button id="btn-theme-toggle" class="nav-item nav-utility" title="Cambiar tema claro/oscuro">
+          <span class="nav-icon" id="theme-toggle-icon"></span>
+          <span class="sidebar-label" id="theme-toggle-label">Modo oscuro</span>
+        </button>
+        <button id="btn-logout-sidebar" class="nav-item nav-utility" title="Cerrar sesión y bloquear sistema" style="color:#fca5a5">
+          <span class="nav-icon" data-icon="logOut"></span>
+          <span class="sidebar-label">Cerrar sesión</span>
+        </button>
+        <div class="storage-pill sidebar-label" id="storage-status" title="Estado de sincronización en la nube">
+          <span class="status-dot" id="storage-status-dot"></span>
+          <span id="storage-status-text">Sincronizado (Supabase)</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main workspace -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btn-mobile-menu" class="icon-btn mobile-only" title="Menú" aria-label="Abrir menú"></button>
+          <div class="topbar-titles">
+            <h1 id="page-title" class="page-title">Dashboard</h1>
+            <p id="page-subtitle" class="page-subtitle"></p>
+          </div>
+        </div>
+        <div class="topbar-actions" id="topbar-actions"></div>
+      </header>
+
+      <main id="main-content" class="main-content"></main>
+    </div>
+  </div>
+
+  <!-- Global Modal Container -->
+  <div id="modal-root" class="modal-root" aria-hidden="true"></div>
+
+  <!-- Global Toast Container -->
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <!-- Hidden Print Container for clean native print -->
+  <div id="print-root" class="print-root" aria-hidden="true"></div>
+
+  <!-- Offline Vendor Libraries -->
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script src="vendor/jspdf.plugin.autotable.min.js"></script>
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="vendor/supabase.min.js"></script>
+
+  <!-- Core Modules -->
+  <script src="js/icons.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/defaults.js"></script>
+  <script src="js/tax.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/supabase-sync.js"></script>
+  <script src="js/preview.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/catalog-io.js"></script>
+
+  <!-- Views -->
+  <script src="js/views/dashboard.js"></script>
+  <script src="js/views/quotes.js"></script>
+  <script src="js/views/products.js"></script>
+  <script src="js/views/clients.js"></script>
+  <script src="js/views/taxes.js"></script>
+  <script src="js/views/reports.js"></script>
+  <script src="js/views/settings.js"></script>
+
+  <!-- App Bootstrap -->
+  <script src="js/app.js"></script>
+</body>
+</html>

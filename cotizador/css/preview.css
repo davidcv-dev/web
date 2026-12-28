@@ -1,0 +1,432 @@
+/* ==========================================================================
+   Exact PDF Paper Preview & Clean Native Print Stylesheet
+   ========================================================================== */
+
+.pdf-scale-frame {
+  transform-origin: top center;
+  transition: transform 150ms ease;
+}
+
+.pdf-sheet {
+  --pdf-primary: #0f4c81;
+  --pdf-accent: #0ea5e9;
+  width: 794px;
+  min-height: 1028px; /* Letter ratio (8.5 x 11) */
+  background: #ffffff;
+  color: #1e293b;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 11px;
+  line-height: 1.42;
+  padding: 36px 40px 58px;
+  position: relative;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pdf-sheet.paper-a4 {
+  width: 794px;
+  min-height: 1123px; /* A4 ratio (210 x 297) */
+}
+
+/* Subtle Watermark behind content */
+.pdf-watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.pdf-watermark img {
+  max-width: 56%;
+  max-height: 46%;
+  object-fit: contain;
+  transform: rotate(-22deg);
+}
+
+.pdf-watermark-text {
+  font-size: 72px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pdf-primary);
+  transform: rotate(-30deg);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.pdf-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Header */
+.pdf-top-bar {
+  height: 5px;
+  background: linear-gradient(90deg, var(--pdf-primary) 0%, var(--pdf-accent) 100%);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.pdf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--pdf-primary);
+  margin-bottom: 16px;
+}
+
+.pdf-company-block {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 64%;
+}
+
+.pdf-logo-wrap {
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pdf-logo-wrap img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.pdf-company-name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--pdf-primary);
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+}
+
+.pdf-company-tagline {
+  margin: 2px 0 6px;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--pdf-accent);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pdf-company-meta {
+  font-size: 9.5px;
+  color: #475569;
+  line-height: 1.45;
+}
+
+.pdf-doc-box {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.pdf-doc-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.pdf-doc-number {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--pdf-primary);
+  line-height: 1.15;
+  margin: 2px 0 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pdf-doc-dates {
+  font-size: 9.5px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.pdf-doc-dates strong {
+  color: #0f172a;
+}
+
+/* Client + Meta strip */
+.pdf-info-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.pdf-info-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid var(--pdf-primary);
+  border-radius: 5px;
+  padding: 10px 12px;
+}
+
+.pdf-info-card.secondary {
+  border-left-color: var(--pdf-accent);
+}
+
+.pdf-info-title {
+  font-size: 8.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--pdf-primary);
+  margin-bottom: 4px;
+}
+
+.pdf-client-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 2px;
+}
+
+.pdf-info-line {
+  font-size: 9.8px;
+  color: #334155;
+  line-height: 1.45;
+}
+
+/* Items Table */
+.pdf-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+  font-size: 10px;
+}
+
+.pdf-table thead {
+  display: table-header-group;
+}
+
+.pdf-table tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.pdf-table th {
+  background: var(--pdf-primary);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 8px 7px;
+  text-align: left;
+  border: 1px solid var(--pdf-primary);
+  white-space: nowrap;
+}
+
+.pdf-table td {
+  padding: 8px 7px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: middle;
+  color: #1e293b;
+}
+
+/* Table style variants */
+.pdf-table.style-striped tbody tr:nth-child(even) {
+  background: rgba(241, 245, 249, 0.72);
+}
+
+.pdf-table.style-grid td,
+.pdf-table.style-grid th {
+  border: 1px solid #cbd5e1;
+}
+
+.pdf-table.style-grid th {
+  border-color: var(--pdf-primary);
+}
+
+.pdf-table.style-minimal th {
+  background: transparent;
+  color: var(--pdf-primary);
+  border: none;
+  border-bottom: 2px solid var(--pdf-primary);
+}
+
+.pdf-table.style-minimal td {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.pdf-item-thumb {
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  object-fit: cover;
+  border: 1px solid #e2e8f0;
+  display: block;
+}
+
+.pdf-item-name {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 10.3px;
+}
+
+.pdf-item-desc {
+  font-size: 9px;
+  color: #64748b;
+  margin-top: 2px;
+  white-space: pre-line;
+}
+
+.pdf-tax-tag {
+  display: inline-block;
+  font-size: 8.5px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: #f1f5f9;
+  color: #334155;
+  white-space: nowrap;
+}
+
+/* Summary + Notes */
+.pdf-bottom-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.85fr;
+  gap: 18px;
+  align-items: start;
+  margin-top: 4px;
+  break-inside: avoid;
+}
+
+.pdf-notes-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  padding: 10px 12px;
+}
+
+.pdf-notes-title {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--pdf-primary);
+  margin-bottom: 4px;
+}
+
+.pdf-notes-text {
+  font-size: 9.2px;
+  color: #475569;
+  white-space: pre-line;
+  line-height: 1.48;
+}
+
+.pdf-totals-box {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.pdf-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 11px;
+  font-size: 10.3px;
+  border-bottom: 1px solid #e2e8f0;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.pdf-total-row span:first-child {
+  color: #475569;
+  font-weight: 500;
+}
+
+.pdf-total-row span:last-child {
+  font-weight: 700;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+
+.pdf-total-row.grand {
+  background: var(--pdf-primary);
+  border-bottom: none;
+  padding: 9px 11px;
+}
+
+.pdf-total-row.grand span {
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+/* Footer */
+.pdf-footer {
+  position: absolute;
+  bottom: 18px;
+  left: 40px;
+  right: 40px;
+  padding-top: 8px;
+  border-top: 1px solid #cbd5e1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 8.8px;
+  color: #64748b;
+  z-index: 2;
+}
+
+.pdf-page-num {
+  font-weight: 700;
+  color: var(--pdf-primary);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Clean Print Mode (no browser UI)
+   ========================================================================== */
+
+.print-root {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 0;
+  }
+  html, body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  #app, #modal-root, #toast-root {
+    display: none !important;
+  }
+  .print-root {
+    display: block !important;
+  }
+  .print-root .pdf-sheet {
+    box-shadow: none !important;
+    width: 100% !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+  }
+}
