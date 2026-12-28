@@ -521,14 +521,15 @@ a {
 }
 
 .topbar {
-  height: var(--topbar-h);
-  padding: 0 24px;
+  min-height: var(--topbar-h);
+  padding: 10px 24px;
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px 16px;
+  flex-wrap: wrap;
   position: sticky;
   top: 0;
   z-index: 30;
@@ -891,6 +892,10 @@ a {
 .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid-split-main { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; }
+.grid-split-company { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr); align-items: start; }
+.grid-split-taxes { grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr); align-items: start; }
+.grid-split-notes { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 14px; align-items: start; }
 
 .form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .form-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -1138,6 +1143,7 @@ a {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .drag-handle {
@@ -1714,6 +1720,12 @@ a {
 @media (max-width: 960px) {
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-split-main,
+  .grid-split-company,
+  .grid-split-taxes,
+  .grid-split-notes {
+    grid-template-columns: 1fr;
+  }
   .line-item-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -1738,9 +1750,124 @@ a {
   .app-shell.sidebar-collapsed .brand-lockup {
     display: flex;
   }
-  .topbar { padding: 0 14px; }
-  .main-content { padding: 14px; }
-  .grid-2, .grid-3, .grid-4, .form-grid-2, .form-grid-3, .form-grid-4 {
+  .topbar {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+  .topbar-left {
+    flex: 1 1 200px;
+  }
+  .topbar-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .topbar-actions .btn {
+    padding: 7px 10px;
+    font-size: 12.5px;
+  }
+  .page-title {
+    font-size: 16px;
+  }
+  .page-subtitle {
+    white-space: normal;
+    font-size: 12px;
+  }
+  .main-content {
+    padding: 14px 12px 24px;
+  }
+  .main-content.editor-mode {
+    padding: 10px 10px 20px;
+  }
+  .grid-2, .grid-3, .grid-4, .form-grid-2, .form-grid-3, .form-grid-4,
+  .grid-split-main, .grid-split-company, .grid-split-taxes, .grid-split-notes {
     grid-template-columns: 1fr;
+  }
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .toolbar-group {
+    width: 100%;
+  }
+  .search-box {
+    width: 100%;
+    min-width: 0 !important;
+    flex: 1 1 100%;
+  }
+  .card-header {
+    padding: 12px 14px;
+  }
+  .card-body {
+    padding: 14px;
+  }
+  .kpi-card {
+    padding: 14px;
+  }
+  .kpi-value {
+    font-size: 20px;
+  }
+  .settings-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+  }
+  .settings-tabs .tab-btn {
+    flex-shrink: 0;
+    padding: 7px 11px;
+    font-size: 12.5px;
+  }
+  .menu-order-item {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .menu-order-item .input {
+    min-width: 160px;
+  }
+  .catalog-picker-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .catalog-picker-info {
+    flex: 1 1 200px;
+  }
+  .catalog-picker-right {
+    width: 100%;
+    justify-content: space-between;
+    padding-left: 43px;
+  }
+  .preview-viewport {
+    padding: 10px;
+  }
+  .toast-root {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+  .toast {
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+  }
+  .auth-card {
+    padding: 24px 20px 20px;
+  }
+  .modal-card {
+    max-height: 92vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .line-item-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .line-item-grid .field:last-child {
+    grid-column: 1 / -1;
+  }
+  .line-item-top [data-line-field="name"] {
+    flex: 1 1 170px !important;
+  }
+  .line-item-top [data-line-field="sku"] {
+    width: 96px !important;
   }
 }

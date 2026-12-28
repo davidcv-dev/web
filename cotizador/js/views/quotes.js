@@ -403,7 +403,7 @@
             <!-- Notes & Totals Card -->
             <div class="card">
               <div class="card-body tight">
-                <div class="grid" style="grid-template-columns: 1.05fr 0.95fr; gap:14px; align-items:start">
+                <div class="grid grid-split-notes">
                   <div class="field">
                     <label>Notas y condiciones comerciales</label>
                     <textarea class="textarea" id="ed-notes" rows="5" placeholder="Condiciones de pago, tiempos de entrega, garantía...">${UQ.esc(q.notes || '')}</textarea>
@@ -430,7 +430,9 @@
               </div>
             </div>
             <div class="preview-viewport" id="ed-preview-viewport">
-              <div class="pdf-scale-frame" id="ed-preview-frame"></div>
+              <div class="pdf-scale-box" id="ed-preview-box">
+                <div class="pdf-scale-frame" id="ed-preview-frame"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -1110,20 +1112,23 @@
     _fitPreviewZoom(container) {
       const vp = container.querySelector('#ed-preview-viewport');
       if (!vp) return;
-      const availW = Math.max(320, vp.clientWidth - 40);
-      editorState.zoom = Math.max(0.4, Math.min(0.95, UQ.round2(availW / 794)));
+      const availW = Math.max(260, vp.clientWidth - 24);
+      editorState.zoom = Math.max(0.32, Math.min(0.95, UQ.round2(availW / 794)));
       this._applyPreviewZoom(container);
     },
 
     _applyPreviewZoom(container) {
       const frame = container.querySelector('#ed-preview-frame');
+      const box = container.querySelector('#ed-preview-box');
       const lbl = container.querySelector('#pv-zoom-label');
       if (frame) {
         frame.style.transform = `scale(${editorState.zoom})`;
+        frame.style.marginBottom = '0px';
         const sheet = frame.querySelector('.pdf-sheet');
-        if (sheet) {
-          const rawH = sheet.offsetHeight || 1028;
-          frame.style.marginBottom = `${Math.round(rawH * (editorState.zoom - 1))}px`;
+        const rawH = (sheet && sheet.offsetHeight) || 1028;
+        if (box) {
+          box.style.width = `${Math.round(794 * editorState.zoom)}px`;
+          box.style.height = `${Math.round(rawH * editorState.zoom)}px`;
         }
       }
       if (lbl) lbl.textContent = `${Math.round(editorState.zoom * 100)}%`;

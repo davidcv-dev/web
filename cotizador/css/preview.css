@@ -2,9 +2,18 @@
    Exact PDF Paper Preview & Clean Native Print Stylesheet
    ========================================================================== */
 
+.pdf-scale-box {
+  margin: 0 auto;
+  overflow: hidden;
+  flex-shrink: 0;
+  border-radius: 3px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
 .pdf-scale-frame {
-  transform-origin: top center;
+  transform-origin: top left;
   transition: transform 150ms ease;
+  width: 794px;
 }
 
 .pdf-sheet {

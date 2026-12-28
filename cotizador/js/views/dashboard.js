@@ -130,7 +130,7 @@
           </div>
         </div>
 
-        <div class="grid" style="grid-template-columns: 1.5fr 1fr; align-items:start">
+        <div class="grid grid-split-main">
           <div class="card">
             <div class="card-header">
               <h2 class="card-title">${UQ.icon('quotes')} Cotizaciones recientes</h2>

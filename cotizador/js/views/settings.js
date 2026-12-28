@@ -71,7 +71,7 @@
       const wm = s.watermark;
 
       slot.innerHTML = `
-        <div class="grid" style="grid-template-columns: 1.25fr 0.95fr; align-items:start">
+        <div class="grid grid-split-company">
           <div class="card">
             <div class="card-header">
               <h2 class="card-title">${UQ.icon('building')} Datos de la empresa</h2>
@@ -279,7 +279,7 @@
       ];
 
       slot.innerHTML = `
-        <div class="grid" style="grid-template-columns: 1fr 1fr; align-items:start">
+        <div class="grid grid-2" style="align-items:start">
           <div class="grid" style="gap:16px">
             <div class="card">
               <div class="card-header">
@@ -356,8 +356,10 @@
             <div class="card-header">
               <h2 class="card-title">${UQ.icon('eye')} Vista previa instantánea</h2>
             </div>
-            <div class="preview-viewport" style="max-height:660px;border-radius:0 0 var(--radius-lg) var(--radius-lg)">
-              <div class="pdf-scale-frame" id="sp-live-preview" style="transform:scale(0.56);margin-bottom:-440px"></div>
+            <div class="preview-viewport" id="sp-mini-viewport" style="max-height:660px;border-radius:0 0 var(--radius-lg) var(--radius-lg)">
+              <div class="pdf-scale-box" id="sp-mini-box">
+                <div class="pdf-scale-frame" id="sp-live-preview"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -377,8 +379,19 @@
           notes: (UQ.store.getSettings().numbering && UQ.store.getSettings().numbering.defaultNotes) || ''
         };
         const frame = slot.querySelector('#sp-live-preview');
+        const box = slot.querySelector('#sp-mini-box');
+        const vp = slot.querySelector('#sp-mini-viewport');
         if (frame) {
           frame.innerHTML = UQ.Preview.renderQuoteHtml(sampleQuote, UQ.store.getSettings(), UQ.store.getTaxes());
+          const availW = Math.max(260, (vp ? vp.clientWidth : 480) - 24);
+          const scale = Math.max(0.32, Math.min(0.62, UQ.round2(availW / 794)));
+          frame.style.transform = `scale(${scale})`;
+          const sheet = frame.querySelector('.pdf-sheet');
+          const rawH = (sheet && sheet.offsetHeight) || 1028;
+          if (box) {
+            box.style.width = `${Math.round(794 * scale)}px`;
+            box.style.height = `${Math.round(rawH * scale)}px`;
+          }
         }
       };
       refreshMiniPreview();

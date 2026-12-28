@@ -71,7 +71,7 @@
       const simCalc = UQ.TaxEngine.calculateLine({ qty: 1, unitPrice: simBase, taxId: simTaxId }, taxes);
 
       container.innerHTML = `
-        <div class="grid" style="grid-template-columns: 1.55fr 0.85fr; align-items:start">
+        <div class="grid grid-split-taxes">
           <div class="card">
             <div class="card-header">
               <h2 class="card-title">${UQ.icon('taxes')} Tasas y reglas de cálculo</h2>
