@@ -24,10 +24,10 @@
       if (wm.enabled) {
         const op = Math.max(0.02, Math.min(0.25, Number(wm.opacity) || 0.06));
         if (wm.type === 'logo' && comp.logo) {
-          watermarkHtml = `<div class="pdf-watermark" style="opacity:${op}"><img src="${UQ.esc(comp.logo)}" alt="" /></div>`;
+          watermarkHtml = `<div class="pdf-watermark" style="opacity:${op}"><img src="${UQ.esc(comp.logo)}" alt="" style="transform:none" /></div>`;
         } else {
           const wmText = wm.text || comp.name || 'COTIZACION';
-          watermarkHtml = `<div class="pdf-watermark" style="opacity:${op}"><div class="pdf-watermark-text">${UQ.esc(wmText)}</div></div>`;
+          watermarkHtml = `<div class="pdf-watermark" style="opacity:${op}"><div class="pdf-watermark-text" style="transform:none">${UQ.esc(wmText)}</div></div>`;
         }
       }
 
